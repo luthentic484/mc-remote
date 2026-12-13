@@ -4,34 +4,27 @@
 <link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
 <title>MC 26.3 Panel</title>
 <style>
-:root{
-  --bg:#090b11; --panel:#10131d; --card:#151926; --card2:#1a1f30; --bd:#252b40;
-  --tx:#eef1fa; --mut:#8b93ad; --acc:#6d5dfc; --acc2:#8b7eff;
-  --grn:#34d399; --blu:#60a5fa; --amb:#fbbf24; --red:#f87171;
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 85% 0%,rgba(109,93,252,.13),transparent 42%),var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh;}
+:root{--bg:#090b11;--panel:#10131d;--card:#151926;--card2:#1a1f30;--bd:#252b40;--tx:#eef1fa;--mut:#8b93ad;--acc:#6d5dfc;--acc2:#8b7eff;--grn:#34d399;--blu:#60a5fa;--amb:#fbbf24;--red:#f87171;}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 85% 0%,rgba(109,93,252,.13),transparent 42%),var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh;}
 .hidden{display:none !important;}
 .center-box{max-width:480px;margin:8vh auto;padding:24px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);}
 .shell{display:flex;min-height:100vh;}
-.side{width:246px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;}
-.brand{display:flex;align-items:center;gap:10px;padding:6px 8px;}
+.side{width:244px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh;}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px;}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7c6eff,#5243e0);display:grid;place-items:center;box-shadow:0 4px 14px rgba(109,93,252,.4);flex-shrink:0;}
 .srv-mini{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:12px;}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
-.pulse{box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pl 2s infinite;}
-@keyframes pl{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.pulse{animation:pl 2s infinite;} @keyframes pl{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 .nav{display:flex;flex-direction:column;gap:4px;flex:1;}
 .nav button{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
 .nav button:hover{background:var(--card);color:var(--tx);}
 .nav button.active{background:linear-gradient(135deg,rgba(109,93,252,.24),rgba(109,93,252,.10));color:#fff;border-color:rgba(139,126,255,.45);box-shadow:inset 3px 0 0 var(--acc2);}
 .nav svg,.btn svg{width:15px;height:15px;flex-shrink:0;}
-.main{flex:1;min-width:0;padding:16px 20px 80px;display:flex;flex-direction:column;gap:14px;max-width:1380px;}
-.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:11px 14px;}
+.main{flex:1;min-width:0;padding:16px 20px 80px;display:flex;flex-direction:column;gap:12px;max-width:1380px;}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:10px 14px;}
 .btn-grp,.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:35px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--bd);background:var(--card2);color:var(--tx);cursor:pointer;transition:all .16s ease;}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.14);}
-.btn:active{transform:scale(.97);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--bd);background:var(--card2);color:var(--tx);cursor:pointer;transition:all .15s;}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.14);} .btn:active{transform:scale(.97);}
 .b-purple{background:linear-gradient(135deg,#7c6eff,#5b4be8);border-color:#9387ff;color:#fff;box-shadow:0 4px 14px rgba(109,93,252,.35);}
 .b-green{background:linear-gradient(135deg,rgba(52,211,153,.20),rgba(16,185,129,.12));border-color:rgba(52,211,153,.45);color:#6ee7b7;}
 .b-blue{background:linear-gradient(135deg,rgba(96,165,250,.20),rgba(59,130,246,.12));border-color:rgba(96,165,250,.45);color:#93c5fd;}
@@ -40,28 +33,28 @@ body{margin:0;background:radial-gradient(circle at 85% 0%,rgba(109,93,252,.13),t
 .b-chip{height:30px;padding:0 12px;font-size:12px;background:rgba(96,165,250,.11);border-color:rgba(96,165,250,.32);color:#93c5fd;}
 .b-chip-p{height:30px;padding:0 12px;font-size:12px;background:rgba(139,126,255,.14);border-color:rgba(139,126,255,.35);color:#c4b5fd;}
 .card{background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:14px;}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
-.kpi{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:12px 14px;}
+.tab-page{display:flex;flex-direction:column;gap:12px;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:11px 13px;}
 .kpi-lbl{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--mut);text-transform:uppercase;}
-.kpi-val{font-size:22px;font-weight:800;margin-top:4px;}
-.bar{height:7px;background:#23283c;border-radius:999px;overflow:hidden;margin-top:7px;}
-.bar > div{height:100%;border-radius:999px;transition:width .4s ease;}
+.kpi-val{font-size:20px;font-weight:800;margin-top:4px;}
+.bar{height:6px;background:#23283c;border-radius:999px;overflow:hidden;margin-top:7px;}
+.bar>div{height:100%;border-radius:999px;transition:width .4s ease;}
 .term{background:#0a0c12;border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);}
 .term-hd{background:#121521;padding:8px 14px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;}
 .term-body{padding:12px 14px;height:350px;overflow-y:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;color:#d6dbeb;white-space:pre-wrap;word-break:break-word;transition:height .2s ease;}
-.term-body.tall{height:70vh;min-height:480px;}
+.term-body.tall{height:calc(100vh - 280px);min-height:420px;}
 .term-ft{background:#121521;padding:6px 14px;border-top:1px solid var(--bd);display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap;}
 input,select{height:38px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:0 15px;font-size:13px;outline:none;}
-input:focus,select:focus{border-color:var(--acc2);}
-.grow{flex:1;min-width:180px;}
+input:focus,select:focus{border-color:var(--acc2);} .grow{flex:1;min-width:180px;}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid;}
 .field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);}
 .chk{display:flex;align-items:center;gap:9px;font-size:13px;background:var(--card);padding:9px 12px;border-radius:11px;border:1px solid var(--bd);}
-.chk input{width:17px;height:17px;min-width:17px;height:auto;}
+.chk input{width:18px;height:18px !important;min-width:18px;padding:0;margin:0;}
 .item-row{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
 .toast{font-size:12.5px;font-weight:600;padding:10px 14px;background:var(--panel);border:1px solid var(--bd);border-radius:12px;color:var(--acc2);}
-@media (max-width:840px){
+@media(max-width:840px){
   .shell{flex-direction:column;}
   .side{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%;height:62px;flex-direction:row;padding:6px 8px;border-right:none;border-top:1px solid var(--bd);z-index:50;gap:0;justify-content:space-around;}
   .brand,.srv-mini,.side-foot{display:none !important;}
@@ -69,13 +62,14 @@ input:focus,select:focus{border-color:var(--acc2);}
   .nav button{flex-direction:column;height:48px;padding:4px 6px;font-size:10.5px;gap:2px;justify-content:center;}
   .nav button.active{box-shadow:none;}
   .main{padding:10px 10px 78px;}
-  .term-body{height:290px;}
+  .topbar .btn{height:30px;padding:0 10px;font-size:11.5px;}
+  .term-body{height:270px;} .term-body.tall{height:calc(100vh - 300px);min-height:320px;}
 }
 </style></head><body>
 
 <div id="setup-view" class="center-box hidden">
   <h3 style="margin:0 0 6px;">Connect MC 26.3 Panel</h3>
-  <p style="margin:0 0 14px;font-size:12.5px;color:var(--mut);">Saved locally on this device only. Enter your Secret Gist ID &amp; Master PIN.</p>
+  <p style="margin:0 0 14px;font-size:12.5px;color:var(--mut);">Saved locally on this device. Paste your Secret Gist ID (or URL) &amp; Master PIN.</p>
   <div style="display:flex;flex-direction:column;gap:10px;">
     <input id="in-gist" placeholder="GitHub Gist ID">
     <input id="in-pin" type="password" placeholder="Master PIN / Password">
@@ -87,24 +81,21 @@ input:focus,select:focus{border-color:var(--acc2);}
 <div id="offline-view" class="center-box hidden">
   <h3 style="margin:0 0 6px;">Server Offline / Colab Stopped</h3>
   <div id="off-sub" style="font-size:13px;color:var(--mut);margin-bottom:14px;"></div>
-  <div class="row">
-    <button class="btn b-blue" onclick="connectBridge(true)">↻ Retry</button>
-    <button class="btn" onclick="showSetup()">⚙ Bridge</button>
-  </div>
+  <div class="row"><button class="btn b-blue" onclick="connectBridge(true)">↻ Retry</button><button class="btn" onclick="showSetup()">⚙ Bridge</button></div>
 </div>
 
 <div id="app-view" class="shell hidden">
   <aside class="side">
     <div class="brand">
       <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10l2 2-2 2M13 14h3"/></svg></div>
-      <div><div style="font-weight:800;font-size:14.5px;">MC 26.3 Panel</div><div style="font-size:11px;color:var(--mut);">Fabric • Crossplay</div></div>
+      <div><div style="font-weight:800;font-size:14.5px;">MC 26.3 Panel</div><div id="sb-auth" style="font-size:11px;color:var(--mut);">Fabric • Crossplay</div></div>
     </div>
     <div class="srv-mini">
       <div class="row" style="justify-content:space-between;margin-bottom:6px;">
         <span id="sb-status" style="font-weight:700;"><span class="dot" style="background:var(--amb)"></span> Booting</span>
         <span id="sb-players" style="color:var(--mut);font-weight:600;">0/20</span>
       </div>
-      <div style="color:var(--mut);font-size:11px;">Java: <code>25565</code> • PE: <code>19132</code></div>
+      <div id="sb-meta" style="color:var(--mut);font-size:11px;">Java: 25565 • PE: 19132</div>
     </div>
     <nav class="nav">
       <button id="n-console" class="active" onclick="openTab('console')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Console</span></button>
@@ -128,12 +119,12 @@ input:focus,select:focus{border-color:var(--acc2);}
         <button class="btn b-blue" onclick="doAct('restart','Restarting...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Restart</button>
         <button class="btn b-amber" onclick="doAct('stop','Stopping...')"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
         <button class="btn b-green" onclick="doAct('backup','Saving Drive backup + snapshot...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>Save</button>
-        <button class="btn b-red" onclick="doAct('stop_sync','Stopping & syncing to Drive...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>Stop &amp; Sync</button>
+        <button class="btn b-red" onclick="doAct('stop_sync','Stopping & syncing to Drive (wait ~15s)...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>Stop &amp; Sync</button>
       </div>
     </div>
 
-    <section id="tab-console" style="display:flex;flex-direction:column;gap:12px;">
-      <div id="cards-strip"></div>
+    <section id="tab-console" class="tab-page">
+      <div id="overview-kpis" class="grid3"></div>
       <div class="term">
         <div class="term-hd">
           <div class="row"><b>&gt;_ Live Console</b><span id="log-order-tag" style="color:var(--mut);font-size:11.5px;">Chronological</span></div>
@@ -159,41 +150,42 @@ input:focus,select:focus{border-color:var(--acc2);}
         <button class="btn b-chip-p" onclick="doCmd('geyser version')">geyser version</button>
         <button class="btn b-chip-p" onclick="doCmd('geyser reload')">geyser reload</button>
         <button class="btn b-chip-p" onclick="doCmd('floodgate firewall')">floodgate firewall</button>
+        <button class="btn b-blue" style="height:30px;font-size:12px;" onclick="doAct('playit','Reconnecting Playit...')">↻ Playit</button>
       </div>
     </section>
 
-    <section id="tab-health" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+    <section id="tab-health" class="tab-page hidden">
       <div id="health-grid" class="grid3"></div>
       <div id="spark-grid" class="grid3"></div>
       <div id="storage-card" class="card"></div>
     </section>
 
-    <section id="tab-players" class="card hidden">
-      <h4 style="margin:0 0 10px;">Online Players</h4>
-      <div id="online-players" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
-      <h4 style="margin:0 0 10px;">Whitelist &amp; Moderation</h4>
+    <section id="tab-players" class="tab-page card hidden">
+      <h4 style="margin:0;">Online Players</h4>
+      <div id="online-players" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <h4 style="margin:6px 0 0;">Whitelist &amp; Moderation</h4>
       <div class="row">
         <input id="wl-name" class="grow" placeholder="Java username or Bedrock Gamertag">
-        <button class="btn b-blue" onclick="doCmd('whitelist add '+val('wl-name'))">+ Java WL</button>
-        <button class="btn b-chip-p" style="height:35px;" onclick="doCmd('fwhitelist add '+val('wl-name'))">+ Bedrock WL</button>
-        <button class="btn b-amber" onclick="doCmd('whitelist remove '+val('wl-name'))">- Java WL</button>
-        <button class="btn b-amber" onclick="doCmd('fwhitelist remove '+val('wl-name'))">- Bedrock WL</button>
-        <button class="btn b-red" onclick="doCmd('ban '+val('wl-name'))">Ban</button>
+        <button class="btn b-blue" onclick="wlAction('whitelist add ')">+ Java WL</button>
+        <button class="btn b-chip-p" style="height:34px;" onclick="wlAction('fwhitelist add ')">+ Bedrock WL</button>
+        <button class="btn b-amber" onclick="wlAction('whitelist remove ')">- Java WL</button>
+        <button class="btn b-amber" onclick="wlAction('fwhitelist remove ')">- Bedrock WL</button>
+        <button class="btn b-red" onclick="wlAction('ban ', true)">Ban</button>
       </div>
-      <div class="row" style="margin-top:10px;">
+      <div class="row">
         <button class="btn b-green" onclick="doCmd('whitelist on')">Whitelist ON</button>
         <button class="btn b-amber" onclick="doCmd('whitelist off')">Whitelist OFF</button>
         <button class="btn b-chip" onclick="doCmd('whitelist list')">Show Whitelist</button>
       </div>
     </section>
 
-    <section id="tab-mods" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+    <section id="tab-mods" class="tab-page hidden">
       <div class="card" id="net-card"></div>
       <div class="card"><h4 style="margin:0 0 10px;">Installed Fabric 26.3 Mods</h4><div id="mods-list" class="grid2"></div></div>
     </section>
 
-    <section id="tab-settings" class="card hidden">
-      <div class="row" style="justify-content:space-between;margin-bottom:12px;"><h4 style="margin:0;">Server Settings &amp; 26.3 Game Rules</h4><button class="btn b-blue" onclick="loadSettings()">↻ Load</button></div>
+    <section id="tab-settings" class="tab-page card hidden">
+      <div class="row" style="justify-content:space-between;"><h4 style="margin:0;">Server Settings &amp; 26.3 Game Rules</h4><button class="btn b-blue" onclick="loadSettings()">↻ Load</button></div>
       <div class="grid2">
         <label class="field">Auth Mode<select id="s-auth"><option value="false">Cracked (online-mode=false)</option><option value="true">Official (online-mode=true)</option></select></label>
         <label class="field">Idle Mode<select id="s-idle"><option value="pause">Pause When Empty (60s)</option><option value="always">Run Continuously (No Pause)</option><option value="40m">Auto-Stop After 40m Empty</option></select></label>
@@ -207,7 +199,7 @@ input:focus,select:focus{border-color:var(--acc2);}
         <label class="field">Max RAM GB (2-11)<input id="s-maxr" type="number" min="2" max="11"></label>
         <label class="field">MOTD<input id="s-motd"></label>
       </div>
-      <div class="grid2" style="margin-top:12px;">
+      <div class="grid2">
         <label class="chk"><input type="checkbox" id="s-flight"> Allow Flight</label>
         <label class="chk"><input type="checkbox" id="s-wl"> Whitelist Enabled</label>
         <label class="chk"><input type="checkbox" id="s-pvp"> PvP Enabled</label>
@@ -217,11 +209,11 @@ input:focus,select:focus{border-color:var(--acc2);}
         <label class="chk"><input type="checkbox" id="s-cmdb"> Command Blocks</label>
         <label class="chk"><input type="checkbox" id="s-grief"> Mob Griefing</label>
       </div>
-      <div class="row" style="margin-top:14px;"><button class="btn b-green" onclick="saveSettings(false)">Apply Game Rules Live</button><button class="btn b-purple" onclick="saveSettings(true)">Save All &amp; Restart</button></div>
+      <div class="row"><button class="btn b-green" onclick="saveSettings(false)">Apply Game Rules Live</button><button class="btn b-purple" onclick="saveSettings(true)">Save &amp; Sync (Restart if Online)</button></div>
     </section>
 
-    <section id="tab-snaps" class="card hidden">
-      <div class="row" style="justify-content:space-between;margin-bottom:12px;"><h4 style="margin:0;">Rolling World Snapshots (Drive)</h4><button class="btn b-blue" onclick="loadSnaps()">↻ Refresh</button></div>
+    <section id="tab-snaps" class="tab-page card hidden">
+      <div class="row" style="justify-content:space-between;"><h4 style="margin:0;">Rolling World Snapshots (Drive)</h4><button class="btn b-blue" onclick="loadSnaps()">↻ Refresh</button></div>
       <div id="snap-list" style="display:flex;flex-direction:column;gap:8px;"></div>
     </section>
 
@@ -231,7 +223,15 @@ input:focus,select:focus{border-color:var(--acc2);}
 
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
-var API = null, K = '', timer = null, expanded = false, curTab = 'console';
+var API = null, K = '', timer = null, expanded = false, curTab = 'console', lastPlayersKey = '', lastModsKey = '';
+
+function cleanGistId(raw){
+  var s = String(raw||'').trim();
+  if (s.indexOf('#') !== -1) s = s.split('#')[0];
+  while (s.endsWith('/')) s = s.slice(0, -1);
+  if (s.indexOf('/') !== -1) s = s.split('/').pop();
+  return s.trim();
+}
 function val(id){ return document.getElementById(id).value.trim(); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function setMsg(t, c){ var m=document.getElementById('msg'); m.textContent=t; m.style.color=c||'#8b7eff'; }
@@ -258,7 +258,7 @@ function showSetup(){
   showView('setup-view');
 }
 async function saveBridge(){
-  var g = val('in-gist'), p = document.getElementById('in-pin').value;
+  var g = cleanGistId(val('in-gist')), p = document.getElementById('in-pin').value;
   if (!g || !p){ document.getElementById('setup-err').textContent='Enter both Gist ID and Master PIN.'; return; }
   localStorage.setItem('mc_gist', g); localStorage.setItem('mc_pin', p);
   document.getElementById('setup-err').textContent='';
@@ -266,21 +266,33 @@ async function saveBridge(){
 }
 
 async function connectBridge(manual){
-  var g = localStorage.getItem('mc_gist'), p = localStorage.getItem('mc_pin');
+  if (location.hash && location.hash.indexOf('api=') !== -1){
+    var hp = new URLSearchParams(location.hash.slice(1));
+    var du = hp.get('api'), dk = hp.get('k');
+    if (du && dk){
+      while (du.endsWith('/')) du = du.slice(0, -1);
+      API = du; K = dk;
+      history.replaceState(null, '', location.pathname);
+      showView('app-view'); await pollNow();
+      if (timer) clearInterval(timer); timer = setInterval(pollNow, 3000);
+      return;
+    }
+  }
+  var g = cleanGistId(localStorage.getItem('mc_gist')), p = localStorage.getItem('mc_pin');
   if (!g || !p) return showSetup();
   try{
     var gr = await fetch('https://api.github.com/gists/' + encodeURIComponent(g) + '?t=' + Date.now(), {cache:'no-store'});
+    if (gr.status === 403) throw new Error('GitHub API rate limit on this mobile IP. Wait 5 min or use Colab direct link.');
     if (!gr.ok) throw new Error('Gist error ' + gr.status);
     var gj = await gr.json(), raw = gj.files && gj.files['mc_endpoint.json'] && gj.files['mc_endpoint.json'].content;
     if (!raw || raw.trim()==='{}') throw new Error('Colab has not started yet.');
     var dec = await decryptEndpoint(JSON.parse(raw), p);
-    API = dec.url.replace(/\/$/, ''); K = dec.k;
+    var u = String(dec.url || ''); while (u.endsWith('/')) u = u.slice(0, -1);
+    API = u; K = dec.k;
     var ping = await fetch(API + '/api/state?k=' + encodeURIComponent(K), {cache:'no-store'});
     if (!ping.ok) throw new Error('Tunnel inactive');
-    showView('app-view');
-    await pollNow();
-    if (timer) clearInterval(timer);
-    timer = setInterval(pollNow, 3000);
+    showView('app-view'); await pollNow();
+    if (timer) clearInterval(timer); timer = setInterval(pollNow, 3000);
     if (manual) setMsg('Connected to live Colab server!', '#34d399');
   }catch(e){
     if (timer) clearInterval(timer);
@@ -296,127 +308,43 @@ function openTab(name){
     document.getElementById('tab-' + t).classList.toggle('hidden', t!==name);
     document.getElementById('n-' + t).classList.toggle('active', t===name);
   });
-  if (name==='health' || name==='mods') loadDetails();
-  if (name==='players') loadPlayers();
   if (name==='settings') loadSettings();
   if (name==='snaps') loadSnaps();
+  if (name==='players') lastPlayersKey = '';
+  pollNow();
 }
 
-function pillHtml(lbl, val, col){
-  return '<span class="pill" style="background:'+col+'1a;color:'+col+';border-color:'+col+'55;"><span class="dot" style="background:'+col+'"></span><span style="color:var(--mut);font-weight:500;">'+esc(lbl)+':</span> '+esc(val)+'</span>';
+function pillHtml(lbl, v, col){
+  return '<span class="pill" style="background:'+col+'1a;color:'+col+';border-color:'+col+'55;"><span class="dot" style="background:'+col+'"></span><span style="color:var(--mut);font-weight:500;">'+esc(lbl)+':</span> '+esc(v)+'</span>';
+}
+
+function colorLine(ln){
+  var e = esc(ln);
+  if (ln.indexOf('/ERROR]')!==-1 || ln.indexOf('Exception')!==-1 || ln.indexOf('FATAL')!==-1) return '<span style="color:#f87171">'+e+'</span>';
+  if (ln.indexOf('/WARN]')!==-1) return '<span style="color:#fbbf24">'+e+'</span>';
+  if (ln.indexOf('joined the game')!==-1 || ln.indexOf('left the game')!==-1 || ln.indexOf('Done (')!==-1 || ln.indexOf('Registered with the external signaling')!==-1 || ln.indexOf('Saved the game')!==-1) return '<span style="color:#34d399;font-weight:600">'+e+'</span>';
+  if (ln.indexOf('[CHAT]')!==-1 || ln.indexOf('System chat:')!==-1) return '<span style="color:#60a5fa">'+e+'</span>';
+  return e;
 }
 
 function sparkSvg(arr, maxVal, col, unit){
   if (!arr || arr.length < 2) return '<div style="color:var(--mut);font-size:11.5px;padding:14px 0;">Collecting samples...</div>';
-  var w = 260, h = 54, pts = arr.map(function(v, i){
+  var w = 260, h = 52, pts = arr.map(function(v, i){
     var x = (i / (arr.length - 1)) * w;
     var y = h - 4 - Math.min(1, Math.max(0, v / maxVal)) * (h - 10);
     return x.toFixed(1) + ',' + y.toFixed(1);
   }).join(' ');
-  var last = arr[arr.length - 1];
-  return '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:18px;font-weight:800;color:'+col+';">'+last+unit+'</span><span style="font-size:11px;color:var(--mut);">last '+arr.length+' ticks</span></div>' +
-         '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:54px;display:block;"><polyline fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="'+pts+'"/></svg>';
+  return '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:18px;font-weight:800;color:'+col+';">'+arr[arr.length-1]+unit+'</span><span style="font-size:11px;color:var(--mut);">'+arr.length+' samples</span></div>' +
+         '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:52px;display:block;"><polyline fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="'+pts+'"/></svg>';
 }
 
-async function pollNow(){
-  if (!API) return;
-  try{
-    var r = await fetch(API + '/api/state?k=' + encodeURIComponent(K), {cache:'no-store'});
-    if (!r.ok) throw 0;
-    var d = await r.json();
-    // Parse clean console body directly out of Colab's console_html if raw lines aren't separate
-    var tmpC = document.createElement('div'); tmpC.innerHTML = d.console_html;
-    var srcBody = tmpC.querySelector('#sk-log-body'), srcFt = tmpC.querySelectorAll('div > span');
-    var lb = document.getElementById('sk-log-body');
-    var atBot = !lb || (lb.scrollHeight - lb.scrollTop - lb.clientHeight < 45);
-    if (srcBody) lb.innerHTML = srcBody.innerHTML;
-    if (atBot && !d.newest_top) lb.scrollTop = lb.scrollHeight;
-    document.getElementById('log-order-tag').textContent = d.newest_top ? 'Newest on Top' : 'Chronological';
-    var ft = tmpC.lastElementChild && tmpC.lastElementChild.lastElementChild;
-    if (ft) document.getElementById('term-ft').innerHTML = ft.innerHTML;
-    document.getElementById('cards-strip').innerHTML = d.cards_html;
-
-    var ab = document.getElementById('btn-ab');
-    ab.textContent = 'Auto-Backup: ' + (d.auto_backup ? 'ON' : 'OFF');
-    ab.className = 'btn ' + (d.auto_backup ? 'b-green' : '');
-    document.getElementById('btn-rev').className = 'btn ' + (d.newest_top ? 'b-purple' : '');
-    setMsg(d.status_msg, d.status_col);
-
-    // Update topbar & sidebar quick badges cleanly
-    var tmpCards = document.createElement('div'); tmpCards.innerHTML = d.cards_html;
-    var txt = tmpCards.textContent || '';
-    var isOn = txt.indexOf('ONLINE') !== -1, isBoot = txt.indexOf('BOOTING') !== -1;
-    var stCol = isOn ? '#34d399' : (isBoot ? '#fbbf24' : '#f87171');
-    var stTxt = isOn ? 'ONLINE' : (isBoot ? 'BOOTING' : 'OFFLINE');
-    document.getElementById('sb-status').innerHTML = '<span class="dot '+(isOn?'pulse':'')+'" style="background:'+stCol+'"></span> ' + stTxt;
-    var mPl = txt.match(/(\d+\/\d+)/);
-    if (mPl) document.getElementById('sb-players').textContent = mPl[1];
-    document.getElementById('top-pills').innerHTML = pillHtml('Server', stTxt, stCol) +
-      pillHtml('Bedrock', txt.indexOf('NetherNet Online')!==-1 ? 'NetherNet Online' : (txt.indexOf('No NXS')!==-1 ? 'No NXS Link' : 'Checking'), txt.indexOf('NetherNet Online')!==-1 ? '#34d399' : '#fbbf24') +
-      pillHtml('Playit', txt.indexOf('Connected')!==-1 ? 'Connected' : 'Check', txt.indexOf('Connected')!==-1 ? '#34d399' : '#fbbf24');
-
-    if (curTab === 'health' || curTab === 'mods') loadDetails();
-  }catch(e){
-    document.getElementById('off-sub').textContent = 'Server closed or Colab disconnected.';
-    showView('offline-view');
-  }
-}
-
-async function loadDetails(){
-  try{
-    var r = await fetch(API + '/api/details?k=' + encodeURIComponent(K), {cache:'no-store'});
-    if (!r.ok){
-      document.getElementById('health-grid').innerHTML = '<div class="kpi">Update Colab cell (Part 2) to unlock live Sparklines, Load Avg, Storage breakdown &amp; Mod list.</div>';
-      return;
-    }
-    var x = await r.json();
-    var ramCol = x.vm_pct < 70 ? '#34d399' : (x.vm_pct < 85 ? '#fbbf24' : '#f87171');
-    document.getElementById('health-grid').innerHTML =
-      '<div class="kpi"><div class="kpi-lbl">Tick Rate (TPS / MSPT)</div><div class="kpi-val" style="color:'+(x.tps>=19?'#34d399':'#fbbf24')+'">'+(x.tps||'—')+' <span style="font-size:13px;color:var(--mut)">('+(x.mspt?x.mspt+'ms':'—')+')</span></div></div>' +
-      '<div class="kpi"><div class="kpi-lbl">CPU &amp; Load Avg (1m / 5m)</div><div class="kpi-val" style="color:#60a5fa">'+(x.cpu||'0')+'% <span style="font-size:13px;color:var(--mut)">'+x.load1+' / '+x.load5+' ('+x.cpus+' vCPU)</span></div></div>' +
-      '<div class="kpi"><div class="kpi-lbl">VM RAM &amp; Java RSS</div><div class="kpi-val" style="color:'+ramCol+'">'+x.vm_used+' <span style="font-size:13px;color:var(--mut)">/ '+x.vm_total+' GB (Java '+x.java_rss+')</span></div><div class="bar"><div style="width:'+Math.min(100,x.vm_pct)+'%;background:'+ramCol+'"></div></div></div>';
-
-    document.getElementById('spark-grid').innerHTML =
-      '<div class="kpi"><div class="kpi-lbl">TPS History</div>'+sparkSvg(x.hist.tps, 20, '#34d399', ' TPS')+'</div>' +
-      '<div class="kpi"><div class="kpi-lbl">CPU % History</div>'+sparkSvg(x.hist.cpu, 200, '#60a5fa', '%')+'</div>' +
-      '<div class="kpi"><div class="kpi-lbl">VM RAM % History</div>'+sparkSvg(x.hist.ram, 100, '#a78bfa', '%')+'</div>';
-
-    document.getElementById('storage-card').innerHTML =
-      '<h4 style="margin:0 0 10px;">Storage Breakdown</h4><div class="grid3">' +
-      '<div class="kpi"><div class="kpi-lbl">World Size</div><div class="kpi-val">'+x.world_mb+' MB</div></div>' +
-      '<div class="kpi"><div class="kpi-lbl">Snapshots ('+x.snap_cnt+')</div><div class="kpi-val" style="color:#a78bfa">'+x.snap_mb+' MB</div></div>' +
-      '<div class="kpi"><div class="kpi-lbl">Local SSD Free</div><div class="kpi-val" style="color:#34d399">'+x.ssd_free+' GB</div></div></div>';
-
-    document.getElementById('net-card').innerHTML =
-      '<div class="row" style="justify-content:space-between;"><div><h4 style="margin:0 0 4px;">Playit.gg &amp; Geyser Network</h4>' +
-      '<div style="font-size:12.5px;color:var(--mut);">Playit: <b>'+esc(x.playit_state)+'</b> ('+esc(x.tunnels)+' tunnels) • Bedrock: <b>'+esc(x.bedrock_state)+'</b> ('+esc(x.transport)+')</div></div>' +
-      '<button class="btn b-blue" onclick="doAct(\'playit\',\'Reconnecting Playit...\')">↻ Reconnect Playit</button></div>';
-
-    document.getElementById('mods-list').innerHTML = x.mods.map(function(m){
-      return '<div class="item-row"><div><b>'+esc(m.name)+'</b><div style="font-size:11px;color:var(--mut);">'+esc(m.file)+'</div></div>' +
-             '<span class="pill" style="background:rgba(139,126,255,.15);color:#c4b5fd;border-color:rgba(139,126,255,.4);">'+esc(m.channel)+' • '+m.mb+' MB</span></div>';
-    }).join('');
-  }catch(e){}
-}
-
-async function doAct(act, pending, cmd){
-  if (pending) setMsg(pending, '#fbbf24');
-  try{
-    var r = await fetch(API + '/api/action?k=' + encodeURIComponent(K), {
-      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:act, cmd:cmd||''})
-    });
-    var d = await r.json(); setMsg(d.msg, d.col); await pollNow();
-  }catch(e){ setMsg('Action failed or disconnected.', '#f87171'); }
-}
-function doCmd(c){ doAct('cmd', 'Sending: ' + c, c); }
-function sendInput(){ var i=document.getElementById('cmd'), v=i.value.trim(); if(!v) return; i.value=''; doCmd(v); }
-document.getElementById('cmd').addEventListener('keydown', function(e){ if(e.key==='Enter') sendInput(); });
-
-async function loadPlayers(){
-  var r = await fetch(API + '/api/players?k=' + encodeURIComponent(K), {cache:'no-store'});
-  var d = await r.json(), el = document.getElementById('online-players'); el.innerHTML = '';
-  if (!d.players.length){ el.innerHTML = '<span style="color:var(--mut);font-size:13px;">No players online.</span>'; return; }
-  d.players.forEach(function(n){
+function renderPlayersList(names){
+  var key = JSON.stringify(names);
+  if (key === lastPlayersKey) return;
+  lastPlayersKey = key;
+  var el = document.getElementById('online-players'); el.innerHTML = '';
+  if (!names.length){ el.innerHTML = '<span style="color:var(--mut);font-size:13px;">No players online.</span>'; return; }
+  names.forEach(function(n){
     var row = document.createElement('div'); row.className='item-row';
     var tag = n.charAt(0)==='.' ? '<span style="color:#c4b5fd">[Bedrock]</span>' : '<span style="color:#93c5fd">[Java]</span>';
     row.innerHTML = '<div><b>'+esc(n)+'</b> '+tag+'</div>';
@@ -429,6 +357,113 @@ async function loadPlayers(){
     row.appendChild(btns); el.appendChild(row);
   });
 }
+
+async function pollNow(){
+  if (!API) return;
+  try{
+    var r = await fetch(API + '/api/state?k=' + encodeURIComponent(K), {cache:'no-store'});
+    if (!r.ok) throw 0;
+    var d = await r.json();
+
+    var stCol = d.status==='ONLINE' ? '#34d399' : (d.status==='BOOTING' ? '#fbbf24' : '#f87171');
+    var bdCol = d.bedrock_state.indexOf('Online')!==-1 ? '#34d399' : (d.bedrock_state.indexOf('Booting')!==-1 ? '#fbbf24' : '#8b93ad');
+    var plCol = d.playit_state==='Connected' ? '#34d399' : (d.playit_state==='Offline' ? '#f87171' : '#fbbf24');
+    var wdCol = d.auto_backup ? '#34d399' : '#fbbf24';
+
+    document.getElementById('sb-status').innerHTML = '<span class="dot '+(d.status==='ONLINE'?'pulse':'')+'" style="background:'+stCol+'"></span> ' + esc(d.status);
+    document.getElementById('sb-players').textContent = d.online + '/' + d.max;
+    document.getElementById('sb-auth').textContent = d.auth + ' • ' + d.mods_cnt + ' mods';
+    document.getElementById('sb-meta').textContent = 'Java:' + d.port + ' • PE:' + d.bedrock_port;
+
+    document.getElementById('top-pills').innerHTML =
+      pillHtml('Java', d.status + (d.ping_ms!==null?' ('+d.ping_ms+'ms)':''), stCol) +
+      pillHtml('Bedrock', d.bedrock_state, bdCol) +
+      pillHtml('Playit', d.playit_state + ' ('+d.tunnels+')', plCol) +
+      pillHtml('Watchdog', d.auto_backup ? 'Next ' + d.next_bk : 'Paused', wdCol);
+
+    var ramCol = d.vm_pct < 70 ? '#34d399' : (d.vm_pct < 85 ? '#fbbf24' : '#f87171');
+    var tpsCol = d.tps===null ? '#8b93ad' : (d.tps>=19 ? '#34d399' : (d.tps>=16 ? '#fbbf24' : '#f87171'));
+    var chips = (d.players && d.players.length) ? d.players.map(function(n){
+      var isB = n.charAt(0)==='.';
+      return '<span class="pill" style="font-size:11px;padding:1px 8px;background:'+(isB?'#272046':'#172d48')+';color:'+(isB?'#c4b5fd':'#93c5fd')+';border-color:'+(isB?'#4b3e8c':'#388bfd')+';">'+(isB?'[B] ':'[J] ')+esc(n)+'</span>';
+    }).join(' ') : '<span style="color:var(--mut);font-size:12px;">No players online</span>';
+
+    document.getElementById('overview-kpis').innerHTML =
+      '<div class="kpi"><div class="kpi-lbl">Players &amp; Idle ('+esc(d.idle_label)+')</div><div class="kpi-val" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>'+d.online+'<span style="font-size:13px;color:var(--mut)">/'+d.max+'</span></span><span style="display:flex;gap:4px;flex-wrap:wrap;">'+chips+'</span></div></div>' +
+      '<div class="kpi"><div class="kpi-lbl">Performance &amp; VM RAM ('+esc(d.heap)+')</div><div style="display:flex;gap:14px;align-items:baseline;margin-top:4px;"><span>TPS <b style="font-size:17px;color:'+tpsCol+'">'+(d.tps!==null?d.tps:'—')+'</b></span><span>CPU <b style="font-size:17px;color:#60a5fa">'+(d.cpu!==null?d.cpu+'%':'—')+'</b></span><span style="margin-left:auto;font-size:12px;color:'+ramCol+'"><b>'+d.vm_used+'/'+d.vm_total+' GB</b> ('+d.vm_pct+'%)</span></div><div class="bar"><div style="width:'+Math.min(100,d.vm_pct)+'%;background:'+ramCol+'"></div></div></div>' +
+      '<div class="kpi"><div class="kpi-lbl">Backups &amp; Snapshots ('+d.snap_cnt+'/'+d.max_snaps+')</div><div style="display:flex;gap:14px;align-items:baseline;margin-top:4px;"><span>Cutoff <b style="color:#60a5fa">'+esc(d.rem_stop)+'</b></span><span>World <b style="color:#eef1fa">'+d.world_mb+' MB</b></span></div><div style="font-size:11.5px;color:var(--mut);margin-top:4px;">Last Sync: <b style="color:'+(d.last_sync==='Not yet'?'#fbbf24':'#34d399')+'">'+esc(d.last_sync)+'</b></div></div>';
+
+    var lb = document.getElementById('sk-log-body');
+    var atBot = !lb || (lb.scrollHeight - lb.scrollTop - lb.clientHeight < 45);
+    var lines = d.newest_top ? d.logs.lines.slice().reverse() : d.logs.lines;
+    lb.innerHTML = lines.map(colorLine).join('<br>');
+    if (atBot && !d.newest_top) lb.scrollTop = lb.scrollHeight;
+    document.getElementById('log-order-tag').textContent = d.newest_top ? 'Newest on Top' : 'Chronological';
+    document.getElementById('term-ft').innerHTML = '<span><b>'+d.logs.total+'</b> lines</span><span style="color:#f87171">Errors: <b>'+d.logs.err+'</b></span><span style="color:#fbbf24">Warnings: <b>'+d.logs.warn+'</b></span><span>Info: <b>'+d.logs.info+'</b></span>';
+
+    if (curTab === 'health'){
+      document.getElementById('health-grid').innerHTML =
+        '<div class="kpi"><div class="kpi-lbl">Tick Rate (TPS / MSPT)</div><div class="kpi-val" style="color:'+tpsCol+'">'+(d.tps!==null?d.tps:'—')+' <span style="font-size:13px;color:var(--mut)">('+(d.mspt!==null?d.mspt+'ms':'—')+')</span></div></div>' +
+        '<div class="kpi"><div class="kpi-lbl">CPU &amp; Load Avg (1m / 5m)</div><div class="kpi-val" style="color:#60a5fa">'+(d.cpu!==null?d.cpu+'%':'—')+' <span style="font-size:13px;color:var(--mut)">'+d.load1+' / '+d.load5+' ('+d.cpus+' vCPU)</span></div></div>' +
+        '<div class="kpi"><div class="kpi-lbl">VM RAM &amp; Java RSS</div><div class="kpi-val" style="color:'+ramCol+'">'+d.vm_used+' <span style="font-size:13px;color:var(--mut)">/ '+d.vm_total+' GB (Java '+esc(d.java_rss)+')</span></div><div class="bar"><div style="width:'+Math.min(100,d.vm_pct)+'%;background:'+ramCol+'"></div></div></div>';
+      document.getElementById('spark-grid').innerHTML =
+        '<div class="kpi"><div class="kpi-lbl">TPS History</div>'+sparkSvg(d.hist.tps, 20, '#34d399', ' TPS')+'</div>' +
+        '<div class="kpi"><div class="kpi-lbl">CPU % History</div>'+sparkSvg(d.hist.cpu, 200, '#60a5fa', '%')+'</div>' +
+        '<div class="kpi"><div class="kpi-lbl">VM RAM % History</div>'+sparkSvg(d.hist.ram, 100, '#a78bfa', '%')+'</div>';
+      document.getElementById('storage-card').innerHTML =
+        '<h4 style="margin:0 0 10px;">Storage Breakdown</h4><div class="grid3">' +
+        '<div class="kpi"><div class="kpi-lbl">World Size</div><div class="kpi-val">'+d.world_mb+' MB</div></div>' +
+        '<div class="kpi"><div class="kpi-lbl">Snapshots ('+d.snap_cnt+')</div><div class="kpi-val" style="color:#a78bfa">'+d.snap_mb+' MB</div></div>' +
+        '<div class="kpi"><div class="kpi-lbl">Local SSD Free</div><div class="kpi-val" style="color:#34d399">'+d.ssd_free+' GB</div></div></div>';
+    }
+
+    if (curTab === 'players') renderPlayersList(d.players || []);
+    if (curTab === 'mods'){
+      document.getElementById('net-card').innerHTML =
+        '<div class="row" style="justify-content:space-between;"><div><h4 style="margin:0 0 4px;">Playit.gg &amp; Geyser Network</h4>' +
+        '<div style="font-size:12.5px;color:var(--mut);">Playit: <b>'+esc(d.playit_state)+'</b> ('+esc(d.tunnels)+' tunnels) • Bedrock: <b>'+esc(d.bedrock_state)+'</b> ('+esc(d.transport)+')</div></div>' +
+        '<button class="btn b-blue" onclick="doAct(\'playit\',\'Reconnecting Playit...\')">↻ Reconnect Playit</button></div>';
+      var mkey = JSON.stringify(d.mods);
+      if (mkey !== lastModsKey){
+        lastModsKey = mkey;
+        document.getElementById('mods-list').innerHTML = (d.mods||[]).map(function(m){
+          return '<div class="item-row"><div><b>'+esc(m.name)+'</b><div style="font-size:11px;color:var(--mut);">'+esc(m.file)+'</div></div>' +
+                 '<span class="pill" style="background:rgba(139,126,255,.15);color:#c4b5fd;border-color:rgba(139,126,255,.4);">'+esc(m.channel)+' • '+m.mb+' MB</span></div>';
+        }).join('');
+      }
+    }
+
+    var ab = document.getElementById('btn-ab');
+    ab.textContent = 'Auto-Backup: ' + (d.auto_backup ? 'ON' : 'OFF');
+    ab.className = 'btn ' + (d.auto_backup ? 'b-green' : '');
+    document.getElementById('btn-rev').className = 'btn ' + (d.newest_top ? 'b-purple' : '');
+    setMsg(d.status_msg, d.status_col);
+  }catch(e){
+    document.getElementById('off-sub').textContent = 'Server closed or Colab disconnected.';
+    showView('offline-view');
+  }
+}
+
+async function doAct(act, pending, cmd){
+  if (pending) setMsg(pending, '#fbbf24');
+  try{
+    var r = await fetch(API + '/api/action?k=' + encodeURIComponent(K), {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:act, cmd:cmd||''})
+    });
+    var d = await r.json(); setMsg(d.msg, d.col);
+    if (act === 'stop_sync'){ if(timer) clearInterval(timer); return; }
+    await pollNow();
+  }catch(e){ setMsg('Action failed or disconnected.', '#f87171'); }
+}
+function doCmd(c){ doAct('cmd', 'Sending: ' + c, c); }
+function wlAction(prefix, ask){
+  var el = document.getElementById('wl-name'), v = el.value.trim();
+  if (!v){ setMsg('Enter a player username first.', '#fbbf24'); return; }
+  if (ask && !confirm('Ban ' + v + '?')) return;
+  el.value = ''; doCmd(prefix + v);
+}
+function sendInput(){ var i=document.getElementById('cmd'), v=i.value.trim(); if(!v) return; i.value=''; doCmd(v); }
+document.getElementById('cmd').addEventListener('keydown', function(e){ if(e.key==='Enter') sendInput(); });
 
 async function loadSettings(){
   var r = await fetch(API + '/api/settings?k=' + encodeURIComponent(K), {cache:'no-store'});
@@ -467,7 +502,7 @@ async function saveSettings(restart){
     nether:document.getElementById('s-nether').checked, monsters:document.getElementById('s-mobs').checked,
     cmd_blocks:document.getElementById('s-cmdb').checked, mob_griefing:document.getElementById('s-grief').checked
   };
-  setMsg(restart ? 'Saving settings & restarting...' : 'Applying game rules live...', '#fbbf24');
+  setMsg(restart ? 'Saving settings & syncing to Drive...' : 'Applying game rules live...', '#fbbf24');
   var r = await fetch(API + '/api/settings?k=' + encodeURIComponent(K), {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
   });
@@ -488,7 +523,7 @@ async function loadSnaps(){
 }
 
 async function restoreSnap(name){
-  if (!confirm('Stop server, safety-backup current world, and restore ' + name + '?')) return;
+  if (!confirm('Stop server, save emergency backup, and restore ' + name + '?')) return;
   setMsg('Restoring snapshot ' + name + '...', '#fbbf24');
   var r = await fetch(API + '/api/restore_snapshot?k=' + encodeURIComponent(K), {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:name})
