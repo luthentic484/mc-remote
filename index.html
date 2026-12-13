@@ -1,143 +1,247 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1017"><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0e1018"><link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
-<title>MC 26.3 Remote</title>
+<title>MC 26.3 Panel</title>
 <style>
-*{box-sizing:border-box} body{margin:0;padding:10px;background:#0a0b10;color:#e6e8f0;font-family:system-ui,-apple-system,sans-serif;}
-.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
-.card{background:#12131b;border:1px solid #282b3a;border-radius:14px;padding:12px;}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
-.tab-grp,.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
-button{height:34px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid #2e3244;background:#1b1d28;color:#d4d8e8;cursor:pointer;}
-button:hover{filter:brightness(1.16);} button.active,.purple{background:#6d5dfc;color:#fff;border-color:#8b7eff;}
-.green{background:#163824;color:#56d364;border-color:#2ea043;} .blue{background:#172d48;color:#79c0ff;border-color:#388bfd;}
-.amber{background:#3a2d11;color:#f2cc60;border-color:#d29922;} .red{background:#451b1c;color:#ff7b72;border-color:#f85149;}
-.c-info{background:#172336;color:#8ec5ff;border-color:#2c456b;height:30px;padding:0 12px;font-size:12px;}
-.c-purple{background:#272046;color:#b8adff;border-color:#4b3e8c;height:30px;padding:0 12px;font-size:12px;}
-input,select{height:38px;border-radius:999px;border:1px solid #2e3244;background:#181a24;color:#eef0f8;padding:0 14px;font-size:13px;outline:none;}
-input:focus,select:focus{border-color:#7c6eff;} .grow{flex:1;min-width:190px;} .hidden{display:none !important;}
-#sk-log-body{height:300px !important;} .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
-.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#9a9eb2;}
-.chk{display:flex;align-items:center;gap:8px;font-size:13px;background:#171923;padding:8px 12px;border-radius:10px;border:1px solid #262938;}
-.chk input{width:18px;height:18px;min-width:18px;height:auto;}
-.pcard{background:#171923;border:1px solid #262938;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
-</style></head><body><div class="wrap">
-<div id="setup-view" class="card hidden">
-  <h3 style="margin:0 0 6px;">Connect MC 26.3 Remote</h3>
-  <p style="margin:0 0 10px;font-size:12.5px;color:#8e92a4;">Saved only on this device. Enter your Secret Gist ID &amp; Master PIN.</p>
+:root{
+  --bg:#090b11; --panel:#10131d; --card:#151926; --card2:#1a1f30; --bd:#252b40;
+  --tx:#eef1fa; --mut:#8b93ad; --acc:#6d5dfc; --acc2:#8b7eff;
+  --grn:#34d399; --blu:#60a5fa; --amb:#fbbf24; --red:#f87171;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 85% 0%,rgba(109,93,252,.13),transparent 42%),var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh;}
+.hidden{display:none !important;}
+.center-box{max-width:480px;margin:8vh auto;padding:24px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);}
+.shell{display:flex;min-height:100vh;}
+.side{width:246px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px;}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7c6eff,#5243e0);display:grid;place-items:center;box-shadow:0 4px 14px rgba(109,93,252,.4);flex-shrink:0;}
+.srv-mini{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:12px;}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.pulse{box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pl 2s infinite;}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1;}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
+.nav button:hover{background:var(--card);color:var(--tx);}
+.nav button.active{background:linear-gradient(135deg,rgba(109,93,252,.24),rgba(109,93,252,.10));color:#fff;border-color:rgba(139,126,255,.45);box-shadow:inset 3px 0 0 var(--acc2);}
+.nav svg,.btn svg{width:15px;height:15px;flex-shrink:0;}
+.main{flex:1;min-width:0;padding:16px 20px 80px;display:flex;flex-direction:column;gap:14px;max-width:1380px;}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:11px 14px;}
+.btn-grp,.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:35px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--bd);background:var(--card2);color:var(--tx);cursor:pointer;transition:all .16s ease;}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.14);}
+.btn:active{transform:scale(.97);}
+.b-purple{background:linear-gradient(135deg,#7c6eff,#5b4be8);border-color:#9387ff;color:#fff;box-shadow:0 4px 14px rgba(109,93,252,.35);}
+.b-green{background:linear-gradient(135deg,rgba(52,211,153,.20),rgba(16,185,129,.12));border-color:rgba(52,211,153,.45);color:#6ee7b7;}
+.b-blue{background:linear-gradient(135deg,rgba(96,165,250,.20),rgba(59,130,246,.12));border-color:rgba(96,165,250,.45);color:#93c5fd;}
+.b-amber{background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(217,119,6,.12));border-color:rgba(251,191,36,.45);color:#fde68a;}
+.b-red{background:linear-gradient(135deg,rgba(248,113,113,.24),rgba(220,38,38,.16));border-color:rgba(248,113,113,.50);color:#fca5a5;}
+.b-chip{height:30px;padding:0 12px;font-size:12px;background:rgba(96,165,250,.11);border-color:rgba(96,165,250,.32);color:#93c5fd;}
+.b-chip-p{height:30px;padding:0 12px;font-size:12px;background:rgba(139,126,255,.14);border-color:rgba(139,126,255,.35);color:#c4b5fd;}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:14px;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:12px 14px;}
+.kpi-lbl{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--mut);text-transform:uppercase;}
+.kpi-val{font-size:22px;font-weight:800;margin-top:4px;}
+.bar{height:7px;background:#23283c;border-radius:999px;overflow:hidden;margin-top:7px;}
+.bar > div{height:100%;border-radius:999px;transition:width .4s ease;}
+.term{background:#0a0c12;border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.term-hd{background:#121521;padding:8px 14px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;}
+.term-body{padding:12px 14px;height:350px;overflow-y:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;color:#d6dbeb;white-space:pre-wrap;word-break:break-word;transition:height .2s ease;}
+.term-body.tall{height:70vh;min-height:480px;}
+.term-ft{background:#121521;padding:6px 14px;border-top:1px solid var(--bd);display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap;}
+input,select{height:38px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:0 15px;font-size:13px;outline:none;}
+input:focus,select:focus{border-color:var(--acc2);}
+.grow{flex:1;min-width:180px;}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid;}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);}
+.chk{display:flex;align-items:center;gap:9px;font-size:13px;background:var(--card);padding:9px 12px;border-radius:11px;border:1px solid var(--bd);}
+.chk input{width:17px;height:17px;min-width:17px;height:auto;}
+.item-row{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.toast{font-size:12.5px;font-weight:600;padding:10px 14px;background:var(--panel);border:1px solid var(--bd);border-radius:12px;color:var(--acc2);}
+@media (max-width:840px){
+  .shell{flex-direction:column;}
+  .side{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%;height:62px;flex-direction:row;padding:6px 8px;border-right:none;border-top:1px solid var(--bd);z-index:50;gap:0;justify-content:space-around;}
+  .brand,.srv-mini,.side-foot{display:none !important;}
+  .nav{flex-direction:row;justify-content:space-around;gap:2px;}
+  .nav button{flex-direction:column;height:48px;padding:4px 6px;font-size:10.5px;gap:2px;justify-content:center;}
+  .nav button.active{box-shadow:none;}
+  .main{padding:10px 10px 78px;}
+  .term-body{height:290px;}
+}
+</style></head><body>
+
+<div id="setup-view" class="center-box hidden">
+  <h3 style="margin:0 0 6px;">Connect MC 26.3 Panel</h3>
+  <p style="margin:0 0 14px;font-size:12.5px;color:var(--mut);">Saved locally on this device only. Enter your Secret Gist ID &amp; Master PIN.</p>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <input id="in-gist" placeholder="GitHub Gist ID">
+    <input id="in-pin" type="password" placeholder="Master PIN / Password">
+    <button class="btn b-purple" onclick="saveBridge()" style="height:40px;">Save &amp; Connect</button>
+    <div id="setup-err" style="font-size:12px;color:var(--red);"></div>
+  </div>
+</div>
+
+<div id="offline-view" class="center-box hidden">
+  <h3 style="margin:0 0 6px;">Server Offline / Colab Stopped</h3>
+  <div id="off-sub" style="font-size:13px;color:var(--mut);margin-bottom:14px;"></div>
   <div class="row">
-    <input id="in-gist" class="grow" placeholder="GitHub Gist ID">
-    <input id="in-pin" type="password" class="grow" placeholder="Master PIN / Password">
-    <button class="purple" onclick="saveBridge()">Save &amp; Connect</button>
-  </div>
-  <div id="setup-err" style="margin-top:8px;font-size:12px;color:#ff7b72;"></div>
-</div>
-
-<div id="offline-view" class="card hidden">
-  <div class="row" style="justify-content:space-between;">
-    <div><b style="font-size:16px;">Server Offline / Colab Not Started</b><div id="off-sub" style="font-size:12.5px;color:#8e92a4;margin-top:4px;"></div></div>
-    <div class="row"><button class="blue" onclick="connectBridge(true)">↻ Retry</button><button onclick="showSetup()">⚙ Bridge</button></div>
+    <button class="btn b-blue" onclick="connectBridge(true)">↻ Retry</button>
+    <button class="btn" onclick="showSetup()">⚙ Bridge</button>
   </div>
 </div>
 
-<div id="app-view" class="hidden">
-  <div class="card tabs" style="margin-bottom:8px;">
-    <div class="tab-grp">
-      <button id="t-console" class="active" onclick="openTab('console')">Console</button>
-      <button id="t-players" onclick="openTab('players')">Players</button>
-      <button id="t-settings" onclick="openTab('settings')">Settings</button>
-      <button id="t-snaps" onclick="openTab('snaps')">Snapshots</button>
+<div id="app-view" class="shell hidden">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10l2 2-2 2M13 14h3"/></svg></div>
+      <div><div style="font-weight:800;font-size:14.5px;">MC 26.3 Panel</div><div style="font-size:11px;color:var(--mut);">Fabric • Crossplay</div></div>
     </div>
-    <div class="row"><button class="blue" onclick="connectBridge(true)">↻ Re-link</button><button onclick="showSetup()">⚙ Bridge</button></div>
-  </div>
+    <div class="srv-mini">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+        <span id="sb-status" style="font-weight:700;"><span class="dot" style="background:var(--amb)"></span> Booting</span>
+        <span id="sb-players" style="color:var(--mut);font-weight:600;">0/20</span>
+      </div>
+      <div style="color:var(--mut);font-size:11px;">Java: <code>25565</code> • PE: <code>19132</code></div>
+    </div>
+    <nav class="nav">
+      <button id="n-console" class="active" onclick="openTab('console')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Console</span></button>
+      <button id="n-health" onclick="openTab('health')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Health</span></button>
+      <button id="n-players" onclick="openTab('players')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Players</span></button>
+      <button id="n-mods" onclick="openTab('mods')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Mods</span></button>
+      <button id="n-settings" onclick="openTab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+      <button id="n-snaps" onclick="openTab('snaps')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg><span>Backups</span></button>
+    </nav>
+    <div class="side-foot row">
+      <button class="btn b-blue" style="flex:1;height:32px;" onclick="connectBridge(true)">↻ Link</button>
+      <button class="btn" style="height:32px;" onclick="showSetup()">⚙</button>
+    </div>
+  </aside>
 
-  <div id="tab-console" style="display:flex;flex-direction:column;gap:9px;">
-    <div id="cards"></div><div id="console"></div>
-    <div class="row"><input id="cmd" class="grow" placeholder="Command without / + Enter"><button class="purple" onclick="sendInput()">Send</button><button class="blue" onclick="pollNow()">↻ Refresh</button></div>
-    <div class="row">
-      <button class="green" onclick="doAct('start')">▶ Start</button>
-      <button class="blue" onclick="doAct('restart','Restarting server...')">↻ Restart</button>
-      <button class="amber" onclick="doAct('stop','Stopping server...')">■ Stop</button>
-      <button class="green" onclick="doAct('backup','Saving backup + snapshot...')">💾 Save Backup</button>
-      <button class="red" onclick="doAct('stop_sync','Stopping & syncing to Drive...')">⏻ Stop &amp; Sync</button>
-      <button id="btn-ab" class="green" onclick="doAct('toggle_ab')">Auto-Backup: ON</button>
-      <button id="btn-rev" onclick="doAct('toggle_rev')">⇅ Newest Top</button>
-      <button class="blue" onclick="doAct('playit','Reconnecting Playit...')">↻ Reconnect Playit</button>
+  <main class="main">
+    <div class="topbar">
+      <div id="top-pills" class="row"></div>
+      <div class="btn-grp">
+        <button class="btn b-green" onclick="doAct('start')"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>Start</button>
+        <button class="btn b-blue" onclick="doAct('restart','Restarting...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Restart</button>
+        <button class="btn b-amber" onclick="doAct('stop','Stopping...')"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
+        <button class="btn b-green" onclick="doAct('backup','Saving Drive backup + snapshot...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>Save</button>
+        <button class="btn b-red" onclick="doAct('stop_sync','Stopping & syncing to Drive...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>Stop &amp; Sync</button>
+      </div>
     </div>
-    <div class="row">
-      <button class="c-info" onclick="doCmd('list')">list</button>
-      <button class="c-info" onclick="doCmd('tps')">tps</button>
-      <button class="c-info" onclick="doCmd('whitelist list')">whitelist list</button>
-      <button class="c-info" onclick="doCmd('save-all')">save-all</button>
-      <button class="c-purple" onclick="doCmd('geyser version')">geyser version</button>
-      <button class="c-purple" onclick="doCmd('geyser reload')">geyser reload</button>
-      <button class="c-purple" onclick="doCmd('floodgate firewall')">floodgate firewall</button>
-    </div>
-  </div>
 
-  <div id="tab-players" class="card hidden">
-    <h4 style="margin:0 0 8px;">Online Players</h4>
-    <div id="online-players" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
-    <h4 style="margin:0 0 8px;">Whitelist &amp; Access</h4>
-    <div class="row">
-      <input id="wl-name" class="grow" placeholder="Java username or Bedrock Gamertag">
-      <button class="blue" onclick="doCmd('whitelist add ' + val('wl-name'))">+ Java WL</button>
-      <button class="c-purple" onclick="doCmd('fwhitelist add ' + val('wl-name'))">+ Bedrock WL</button>
-      <button class="amber" onclick="doCmd('whitelist remove ' + val('wl-name'))">- Java WL</button>
-      <button class="amber" onclick="doCmd('fwhitelist remove ' + val('wl-name'))">- Bedrock WL</button>
-      <button class="red" onclick="doCmd('ban ' + val('wl-name'))">Ban</button>
-    </div>
-    <div class="row" style="margin-top:8px;">
-      <button class="green" onclick="doCmd('whitelist on')">Whitelist ON</button>
-      <button class="amber" onclick="doCmd('whitelist off')">Whitelist OFF</button>
-      <button class="c-info" onclick="doCmd('whitelist list')">Show Whitelist</button>
-    </div>
-  </div>
+    <section id="tab-console" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="cards-strip"></div>
+      <div class="term">
+        <div class="term-hd">
+          <div class="row"><b>&gt;_ Live Console</b><span id="log-order-tag" style="color:var(--mut);font-size:11.5px;">Chronological</span></div>
+          <div class="row">
+            <button id="btn-ab" class="btn b-green" style="height:28px;font-size:11.5px;" onclick="doAct('toggle_ab')">Auto-Backup: ON</button>
+            <button id="btn-rev" class="btn" style="height:28px;font-size:11.5px;" onclick="doAct('toggle_rev')">⇅ Newest Top</button>
+            <button id="btn-exp" class="btn b-blue" style="height:28px;font-size:11.5px;" onclick="toggleExpand()">⤢ Expand</button>
+          </div>
+        </div>
+        <div id="sk-log-body" class="term-body"></div>
+        <div id="term-ft" class="term-ft"></div>
+      </div>
+      <div class="row">
+        <input id="cmd" class="grow" placeholder="Type server command without / (e.g. op Luth, fwhitelist add Gamertag) + Enter">
+        <button class="btn b-purple" onclick="sendInput()" style="height:38px;">Send</button>
+        <button class="btn b-blue" onclick="pollNow()" style="height:38px;">↻ Refresh</button>
+      </div>
+      <div class="row">
+        <button class="btn b-chip" onclick="doCmd('list')">list</button>
+        <button class="btn b-chip" onclick="doCmd('tps')">tps</button>
+        <button class="btn b-chip" onclick="doCmd('whitelist list')">whitelist list</button>
+        <button class="btn b-chip" onclick="doCmd('save-all')">save-all</button>
+        <button class="btn b-chip-p" onclick="doCmd('geyser version')">geyser version</button>
+        <button class="btn b-chip-p" onclick="doCmd('geyser reload')">geyser reload</button>
+        <button class="btn b-chip-p" onclick="doCmd('floodgate firewall')">floodgate firewall</button>
+      </div>
+    </section>
 
-  <div id="tab-settings" class="card hidden">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px;"><h4 style="margin:0;">Server Settings &amp; 26.3 Game Rules</h4><button class="blue" onclick="loadSettings()">↻ Load</button></div>
-    <div class="grid2">
-      <label class="field">Auth Mode<select id="s-auth"><option value="false">Cracked (online-mode=false)</option><option value="true">Official (online-mode=true)</option></select></label>
-      <label class="field">Idle Mode<select id="s-idle"><option value="pause">Pause When Empty (60s)</option><option value="always">Run Continuously (No Pause)</option><option value="40m">Auto-Stop After 40m Empty</option></select></label>
-      <label class="field">Gamemode<select id="s-gm"><option value="survival">survival</option><option value="creative">creative</option><option value="adventure">adventure</option><option value="spectator">spectator</option></select></label>
-      <label class="field">Difficulty<select id="s-diff"><option value="peaceful">peaceful</option><option value="easy">easy</option><option value="normal">normal</option><option value="hard">hard</option></select></label>
-      <label class="field">Max Players<input id="s-maxp" type="number" min="1" max="200"></label>
-      <label class="field">View Distance<input id="s-vd" type="number" min="3" max="32"></label>
-      <label class="field">Simulation Distance<input id="s-sd" type="number" min="3" max="32"></label>
-      <label class="field">Sleep % (0=1 player)<input id="s-sleep" type="number" min="0" max="100"></label>
-      <label class="field">Min RAM GB (1-11)<input id="s-minr" type="number" min="1" max="11"></label>
-      <label class="field">Max RAM GB (2-11)<input id="s-maxr" type="number" min="2" max="11"></label>
-      <label class="field">MOTD<input id="s-motd"></label>
-    </div>
-    <div class="grid2" style="margin-top:10px;">
-      <label class="chk"><input type="checkbox" id="s-flight"> Allow Flight</label>
-      <label class="chk"><input type="checkbox" id="s-wl"> Whitelist Enabled</label>
-      <label class="chk"><input type="checkbox" id="s-pvp"> PvP Enabled</label>
-      <label class="chk"><input type="checkbox" id="s-keep"> Keep Inventory</label>
-      <label class="chk"><input type="checkbox" id="s-nether"> Nether Portals</label>
-      <label class="chk"><input type="checkbox" id="s-mobs"> Spawn Monsters</label>
-      <label class="chk"><input type="checkbox" id="s-cmdb"> Command Blocks</label>
-      <label class="chk"><input type="checkbox" id="s-grief"> Mob Griefing</label>
-    </div>
-    <div class="row" style="margin-top:12px;"><button class="green" onclick="saveSettings(false)">Apply Game Rules Live</button><button class="purple" onclick="saveSettings(true)">Save All &amp; Restart</button></div>
-  </div>
+    <section id="tab-health" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="health-grid" class="grid3"></div>
+      <div id="spark-grid" class="grid3"></div>
+      <div id="storage-card" class="card"></div>
+    </section>
 
-  <div id="tab-snaps" class="card hidden">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px;"><h4 style="margin:0;">Rolling World Snapshots (Drive)</h4><button class="blue" onclick="loadSnaps()">↻ Refresh</button></div>
-    <div id="snap-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-  </div>
+    <section id="tab-players" class="card hidden">
+      <h4 style="margin:0 0 10px;">Online Players</h4>
+      <div id="online-players" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+      <h4 style="margin:0 0 10px;">Whitelist &amp; Moderation</h4>
+      <div class="row">
+        <input id="wl-name" class="grow" placeholder="Java username or Bedrock Gamertag">
+        <button class="btn b-blue" onclick="doCmd('whitelist add '+val('wl-name'))">+ Java WL</button>
+        <button class="btn b-chip-p" style="height:35px;" onclick="doCmd('fwhitelist add '+val('wl-name'))">+ Bedrock WL</button>
+        <button class="btn b-amber" onclick="doCmd('whitelist remove '+val('wl-name'))">- Java WL</button>
+        <button class="btn b-amber" onclick="doCmd('fwhitelist remove '+val('wl-name'))">- Bedrock WL</button>
+        <button class="btn b-red" onclick="doCmd('ban '+val('wl-name'))">Ban</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn b-green" onclick="doCmd('whitelist on')">Whitelist ON</button>
+        <button class="btn b-amber" onclick="doCmd('whitelist off')">Whitelist OFF</button>
+        <button class="btn b-chip" onclick="doCmd('whitelist list')">Show Whitelist</button>
+      </div>
+    </section>
 
-  <div id="msg" class="card" style="margin-top:8px;font-size:12.5px;font-weight:600;color:#8b7eff;padding:9px 12px;">Ready.</div>
-</div></div>
+    <section id="tab-mods" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card" id="net-card"></div>
+      <div class="card"><h4 style="margin:0 0 10px;">Installed Fabric 26.3 Mods</h4><div id="mods-list" class="grid2"></div></div>
+    </section>
+
+    <section id="tab-settings" class="card hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;"><h4 style="margin:0;">Server Settings &amp; 26.3 Game Rules</h4><button class="btn b-blue" onclick="loadSettings()">↻ Load</button></div>
+      <div class="grid2">
+        <label class="field">Auth Mode<select id="s-auth"><option value="false">Cracked (online-mode=false)</option><option value="true">Official (online-mode=true)</option></select></label>
+        <label class="field">Idle Mode<select id="s-idle"><option value="pause">Pause When Empty (60s)</option><option value="always">Run Continuously (No Pause)</option><option value="40m">Auto-Stop After 40m Empty</option></select></label>
+        <label class="field">Gamemode<select id="s-gm"><option value="survival">survival</option><option value="creative">creative</option><option value="adventure">adventure</option><option value="spectator">spectator</option></select></label>
+        <label class="field">Difficulty<select id="s-diff"><option value="peaceful">peaceful</option><option value="easy">easy</option><option value="normal">normal</option><option value="hard">hard</option></select></label>
+        <label class="field">Max Players<input id="s-maxp" type="number" min="1" max="200"></label>
+        <label class="field">View Distance<input id="s-vd" type="number" min="3" max="32"></label>
+        <label class="field">Simulation Distance<input id="s-sd" type="number" min="3" max="32"></label>
+        <label class="field">Sleep % (0=1 player)<input id="s-sleep" type="number" min="0" max="100"></label>
+        <label class="field">Min RAM GB (1-11)<input id="s-minr" type="number" min="1" max="11"></label>
+        <label class="field">Max RAM GB (2-11)<input id="s-maxr" type="number" min="2" max="11"></label>
+        <label class="field">MOTD<input id="s-motd"></label>
+      </div>
+      <div class="grid2" style="margin-top:12px;">
+        <label class="chk"><input type="checkbox" id="s-flight"> Allow Flight</label>
+        <label class="chk"><input type="checkbox" id="s-wl"> Whitelist Enabled</label>
+        <label class="chk"><input type="checkbox" id="s-pvp"> PvP Enabled</label>
+        <label class="chk"><input type="checkbox" id="s-keep"> Keep Inventory</label>
+        <label class="chk"><input type="checkbox" id="s-nether"> Nether Portals</label>
+        <label class="chk"><input type="checkbox" id="s-mobs"> Spawn Monsters</label>
+        <label class="chk"><input type="checkbox" id="s-cmdb"> Command Blocks</label>
+        <label class="chk"><input type="checkbox" id="s-grief"> Mob Griefing</label>
+      </div>
+      <div class="row" style="margin-top:14px;"><button class="btn b-green" onclick="saveSettings(false)">Apply Game Rules Live</button><button class="btn b-purple" onclick="saveSettings(true)">Save All &amp; Restart</button></div>
+    </section>
+
+    <section id="tab-snaps" class="card hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;"><h4 style="margin:0;">Rolling World Snapshots (Drive)</h4><button class="btn b-blue" onclick="loadSnaps()">↻ Refresh</button></div>
+      <div id="snap-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
+
+    <div id="msg" class="toast">Ready.</div>
+  </main>
+</div>
 
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
-var API = null, K = '', timer = null;
+var API = null, K = '', timer = null, expanded = false, curTab = 'console';
 function val(id){ return document.getElementById(id).value.trim(); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function setMsg(t, c){ var m=document.getElementById('msg'); m.textContent=t; m.style.color=c||'#8b7eff'; }
 function b64u(s){ var b=atob(s), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
+
+function toggleExpand(){
+  expanded = !expanded;
+  document.getElementById('sk-log-body').classList.toggle('tall', expanded);
+  document.getElementById('btn-exp').textContent = expanded ? '⤡ Collapse' : '⤢ Expand';
+}
 
 async function decryptEndpoint(pkg, pin){
   var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
@@ -146,9 +250,7 @@ async function decryptEndpoint(pkg, pin){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-function showView(id){
-  ['setup-view','offline-view','app-view'].forEach(function(v){ document.getElementById(v).classList.toggle('hidden', v!==id); });
-}
+function showView(id){ ['setup-view','offline-view','app-view'].forEach(function(v){ document.getElementById(v).classList.toggle('hidden', v!==id); }); }
 function showSetup(){
   if (timer) clearInterval(timer);
   document.getElementById('in-gist').value = localStorage.getItem('mc_gist') || '';
@@ -169,8 +271,7 @@ async function connectBridge(manual){
   try{
     var gr = await fetch('https://api.github.com/gists/' + encodeURIComponent(g) + '?t=' + Date.now(), {cache:'no-store'});
     if (!gr.ok) throw new Error('Gist error ' + gr.status);
-    var gj = await gr.json();
-    var raw = gj.files && gj.files['mc_endpoint.json'] && gj.files['mc_endpoint.json'].content;
+    var gj = await gr.json(), raw = gj.files && gj.files['mc_endpoint.json'] && gj.files['mc_endpoint.json'].content;
     if (!raw || raw.trim()==='{}') throw new Error('Colab has not started yet.');
     var dec = await decryptEndpoint(JSON.parse(raw), p);
     API = dec.url.replace(/\/$/, ''); K = dec.k;
@@ -180,7 +281,7 @@ async function connectBridge(manual){
     await pollNow();
     if (timer) clearInterval(timer);
     timer = setInterval(pollNow, 3000);
-    if (manual) setMsg('Connected to live Colab server!', '#56d364');
+    if (manual) setMsg('Connected to live Colab server!', '#34d399');
   }catch(e){
     if (timer) clearInterval(timer);
     var hint = e.name==='OperationError' ? 'Wrong Master PIN.' : e.message;
@@ -190,13 +291,31 @@ async function connectBridge(manual){
 }
 
 function openTab(name){
-  ['console','players','settings','snaps'].forEach(function(t){
+  curTab = name;
+  ['console','health','players','mods','settings','snaps'].forEach(function(t){
     document.getElementById('tab-' + t).classList.toggle('hidden', t!==name);
-    document.getElementById('t-' + t).classList.toggle('active', t===name);
+    document.getElementById('n-' + t).classList.toggle('active', t===name);
   });
+  if (name==='health' || name==='mods') loadDetails();
   if (name==='players') loadPlayers();
   if (name==='settings') loadSettings();
   if (name==='snaps') loadSnaps();
+}
+
+function pillHtml(lbl, val, col){
+  return '<span class="pill" style="background:'+col+'1a;color:'+col+';border-color:'+col+'55;"><span class="dot" style="background:'+col+'"></span><span style="color:var(--mut);font-weight:500;">'+esc(lbl)+':</span> '+esc(val)+'</span>';
+}
+
+function sparkSvg(arr, maxVal, col, unit){
+  if (!arr || arr.length < 2) return '<div style="color:var(--mut);font-size:11.5px;padding:14px 0;">Collecting samples...</div>';
+  var w = 260, h = 54, pts = arr.map(function(v, i){
+    var x = (i / (arr.length - 1)) * w;
+    var y = h - 4 - Math.min(1, Math.max(0, v / maxVal)) * (h - 10);
+    return x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ');
+  var last = arr[arr.length - 1];
+  return '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-size:18px;font-weight:800;color:'+col+';">'+last+unit+'</span><span style="font-size:11px;color:var(--mut);">last '+arr.length+' ticks</span></div>' +
+         '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:54px;display:block;"><polyline fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="'+pts+'"/></svg>';
 }
 
 async function pollNow(){
@@ -205,33 +324,89 @@ async function pollNow(){
     var r = await fetch(API + '/api/state?k=' + encodeURIComponent(K), {cache:'no-store'});
     if (!r.ok) throw 0;
     var d = await r.json();
+    // Parse clean console body directly out of Colab's console_html if raw lines aren't separate
+    var tmpC = document.createElement('div'); tmpC.innerHTML = d.console_html;
+    var srcBody = tmpC.querySelector('#sk-log-body'), srcFt = tmpC.querySelectorAll('div > span');
     var lb = document.getElementById('sk-log-body');
     var atBot = !lb || (lb.scrollHeight - lb.scrollTop - lb.clientHeight < 45);
-    document.getElementById('cards').innerHTML = d.cards_html;
-    document.getElementById('console').innerHTML = d.console_html;
-    var lb2 = document.getElementById('sk-log-body');
-    if (lb2 && !d.newest_top && atBot) lb2.scrollTop = lb2.scrollHeight;
+    if (srcBody) lb.innerHTML = srcBody.innerHTML;
+    if (atBot && !d.newest_top) lb.scrollTop = lb.scrollHeight;
+    document.getElementById('log-order-tag').textContent = d.newest_top ? 'Newest on Top' : 'Chronological';
+    var ft = tmpC.lastElementChild && tmpC.lastElementChild.lastElementChild;
+    if (ft) document.getElementById('term-ft').innerHTML = ft.innerHTML;
+    document.getElementById('cards-strip').innerHTML = d.cards_html;
+
     var ab = document.getElementById('btn-ab');
     ab.textContent = 'Auto-Backup: ' + (d.auto_backup ? 'ON' : 'OFF');
-    ab.className = d.auto_backup ? 'green' : '';
-    document.getElementById('btn-rev').className = d.newest_top ? 'active' : '';
+    ab.className = 'btn ' + (d.auto_backup ? 'b-green' : '');
+    document.getElementById('btn-rev').className = 'btn ' + (d.newest_top ? 'b-purple' : '');
     setMsg(d.status_msg, d.status_col);
+
+    // Update topbar & sidebar quick badges cleanly
+    var tmpCards = document.createElement('div'); tmpCards.innerHTML = d.cards_html;
+    var txt = tmpCards.textContent || '';
+    var isOn = txt.indexOf('ONLINE') !== -1, isBoot = txt.indexOf('BOOTING') !== -1;
+    var stCol = isOn ? '#34d399' : (isBoot ? '#fbbf24' : '#f87171');
+    var stTxt = isOn ? 'ONLINE' : (isBoot ? 'BOOTING' : 'OFFLINE');
+    document.getElementById('sb-status').innerHTML = '<span class="dot '+(isOn?'pulse':'')+'" style="background:'+stCol+'"></span> ' + stTxt;
+    var mPl = txt.match(/(\d+\/\d+)/);
+    if (mPl) document.getElementById('sb-players').textContent = mPl[1];
+    document.getElementById('top-pills').innerHTML = pillHtml('Server', stTxt, stCol) +
+      pillHtml('Bedrock', txt.indexOf('NetherNet Online')!==-1 ? 'NetherNet Online' : (txt.indexOf('No NXS')!==-1 ? 'No NXS Link' : 'Checking'), txt.indexOf('NetherNet Online')!==-1 ? '#34d399' : '#fbbf24') +
+      pillHtml('Playit', txt.indexOf('Connected')!==-1 ? 'Connected' : 'Check', txt.indexOf('Connected')!==-1 ? '#34d399' : '#fbbf24');
+
+    if (curTab === 'health' || curTab === 'mods') loadDetails();
   }catch(e){
     document.getElementById('off-sub').textContent = 'Server closed or Colab disconnected.';
     showView('offline-view');
   }
 }
 
+async function loadDetails(){
+  try{
+    var r = await fetch(API + '/api/details?k=' + encodeURIComponent(K), {cache:'no-store'});
+    if (!r.ok){
+      document.getElementById('health-grid').innerHTML = '<div class="kpi">Update Colab cell (Part 2) to unlock live Sparklines, Load Avg, Storage breakdown &amp; Mod list.</div>';
+      return;
+    }
+    var x = await r.json();
+    var ramCol = x.vm_pct < 70 ? '#34d399' : (x.vm_pct < 85 ? '#fbbf24' : '#f87171');
+    document.getElementById('health-grid').innerHTML =
+      '<div class="kpi"><div class="kpi-lbl">Tick Rate (TPS / MSPT)</div><div class="kpi-val" style="color:'+(x.tps>=19?'#34d399':'#fbbf24')+'">'+(x.tps||'—')+' <span style="font-size:13px;color:var(--mut)">('+(x.mspt?x.mspt+'ms':'—')+')</span></div></div>' +
+      '<div class="kpi"><div class="kpi-lbl">CPU &amp; Load Avg (1m / 5m)</div><div class="kpi-val" style="color:#60a5fa">'+(x.cpu||'0')+'% <span style="font-size:13px;color:var(--mut)">'+x.load1+' / '+x.load5+' ('+x.cpus+' vCPU)</span></div></div>' +
+      '<div class="kpi"><div class="kpi-lbl">VM RAM &amp; Java RSS</div><div class="kpi-val" style="color:'+ramCol+'">'+x.vm_used+' <span style="font-size:13px;color:var(--mut)">/ '+x.vm_total+' GB (Java '+x.java_rss+')</span></div><div class="bar"><div style="width:'+Math.min(100,x.vm_pct)+'%;background:'+ramCol+'"></div></div></div>';
+
+    document.getElementById('spark-grid').innerHTML =
+      '<div class="kpi"><div class="kpi-lbl">TPS History</div>'+sparkSvg(x.hist.tps, 20, '#34d399', ' TPS')+'</div>' +
+      '<div class="kpi"><div class="kpi-lbl">CPU % History</div>'+sparkSvg(x.hist.cpu, 200, '#60a5fa', '%')+'</div>' +
+      '<div class="kpi"><div class="kpi-lbl">VM RAM % History</div>'+sparkSvg(x.hist.ram, 100, '#a78bfa', '%')+'</div>';
+
+    document.getElementById('storage-card').innerHTML =
+      '<h4 style="margin:0 0 10px;">Storage Breakdown</h4><div class="grid3">' +
+      '<div class="kpi"><div class="kpi-lbl">World Size</div><div class="kpi-val">'+x.world_mb+' MB</div></div>' +
+      '<div class="kpi"><div class="kpi-lbl">Snapshots ('+x.snap_cnt+')</div><div class="kpi-val" style="color:#a78bfa">'+x.snap_mb+' MB</div></div>' +
+      '<div class="kpi"><div class="kpi-lbl">Local SSD Free</div><div class="kpi-val" style="color:#34d399">'+x.ssd_free+' GB</div></div></div>';
+
+    document.getElementById('net-card').innerHTML =
+      '<div class="row" style="justify-content:space-between;"><div><h4 style="margin:0 0 4px;">Playit.gg &amp; Geyser Network</h4>' +
+      '<div style="font-size:12.5px;color:var(--mut);">Playit: <b>'+esc(x.playit_state)+'</b> ('+esc(x.tunnels)+' tunnels) • Bedrock: <b>'+esc(x.bedrock_state)+'</b> ('+esc(x.transport)+')</div></div>' +
+      '<button class="btn b-blue" onclick="doAct(\'playit\',\'Reconnecting Playit...\')">↻ Reconnect Playit</button></div>';
+
+    document.getElementById('mods-list').innerHTML = x.mods.map(function(m){
+      return '<div class="item-row"><div><b>'+esc(m.name)+'</b><div style="font-size:11px;color:var(--mut);">'+esc(m.file)+'</div></div>' +
+             '<span class="pill" style="background:rgba(139,126,255,.15);color:#c4b5fd;border-color:rgba(139,126,255,.4);">'+esc(m.channel)+' • '+m.mb+' MB</span></div>';
+    }).join('');
+  }catch(e){}
+}
+
 async function doAct(act, pending, cmd){
-  if (pending) setMsg(pending, '#f2cc60');
+  if (pending) setMsg(pending, '#fbbf24');
   try{
     var r = await fetch(API + '/api/action?k=' + encodeURIComponent(K), {
       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:act, cmd:cmd||''})
     });
-    var d = await r.json();
-    setMsg(d.msg, d.col);
-    await pollNow();
-  }catch(e){ setMsg('Action failed or disconnected.', '#ff7b72'); }
+    var d = await r.json(); setMsg(d.msg, d.col); await pollNow();
+  }catch(e){ setMsg('Action failed or disconnected.', '#f87171'); }
 }
 function doCmd(c){ doAct('cmd', 'Sending: ' + c, c); }
 function sendInput(){ var i=document.getElementById('cmd'), v=i.value.trim(); if(!v) return; i.value=''; doCmd(v); }
@@ -239,15 +414,14 @@ document.getElementById('cmd').addEventListener('keydown', function(e){ if(e.key
 
 async function loadPlayers(){
   var r = await fetch(API + '/api/players?k=' + encodeURIComponent(K), {cache:'no-store'});
-  var d = await r.json(), el = document.getElementById('online-players');
-  el.innerHTML = '';
-  if (!d.players.length){ el.innerHTML = '<span style="color:#8e92a4;font-size:13px;">No players online.</span>'; return; }
+  var d = await r.json(), el = document.getElementById('online-players'); el.innerHTML = '';
+  if (!d.players.length){ el.innerHTML = '<span style="color:var(--mut);font-size:13px;">No players online.</span>'; return; }
   d.players.forEach(function(n){
-    var row = document.createElement('div'); row.className='pcard';
-    var tag = n.charAt(0)==='.' ? '<span style="color:#b8adff">[Bedrock]</span>' : '<span style="color:#79c0ff">[Java]</span>';
+    var row = document.createElement('div'); row.className='item-row';
+    var tag = n.charAt(0)==='.' ? '<span style="color:#c4b5fd">[Bedrock]</span>' : '<span style="color:#93c5fd">[Java]</span>';
     row.innerHTML = '<div><b>'+esc(n)+'</b> '+tag+'</div>';
     var btns = document.createElement('div'); btns.className='row';
-    [['OP','green','op '],['De-OP','amber','deop '],['Surv','c-info','gamemode survival '],['Crea','c-purple','gamemode creative '],['Kick','amber','kick '],['Ban','red','ban ']].forEach(function(it){
+    [['OP','btn b-green','op '],['De-OP','btn b-amber','deop '],['Surv','btn b-chip','gamemode survival '],['Crea','btn b-chip-p','gamemode creative '],['Kick','btn b-amber','kick '],['Ban','btn b-red','ban ']].forEach(function(it){
       var b = document.createElement('button'); b.className=it[1]; b.textContent=it[0];
       b.onclick = function(){ if(it[0]!=='Ban' || confirm('Ban '+n+'?')) doCmd(it[2]+n); };
       btns.appendChild(b);
@@ -293,7 +467,7 @@ async function saveSettings(restart){
     nether:document.getElementById('s-nether').checked, monsters:document.getElementById('s-mobs').checked,
     cmd_blocks:document.getElementById('s-cmdb').checked, mob_griefing:document.getElementById('s-grief').checked
   };
-  setMsg(restart ? 'Saving settings & restarting...' : 'Applying game rules live...', '#f2cc60');
+  setMsg(restart ? 'Saving settings & restarting...' : 'Applying game rules live...', '#fbbf24');
   var r = await fetch(API + '/api/settings?k=' + encodeURIComponent(K), {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
   });
@@ -302,13 +476,12 @@ async function saveSettings(restart){
 
 async function loadSnaps(){
   var r = await fetch(API + '/api/snapshots?k=' + encodeURIComponent(K), {cache:'no-store'});
-  var d = await r.json(), el = document.getElementById('snap-list');
-  el.innerHTML = '';
-  if (!d.snapshots.length){ el.innerHTML = '<span style="color:#8e92a4;font-size:13px;">No snapshots saved yet.</span>'; return; }
+  var d = await r.json(), el = document.getElementById('snap-list'); el.innerHTML = '';
+  if (!d.snapshots.length){ el.innerHTML = '<span style="color:var(--mut);font-size:13px;">No snapshots saved yet.</span>'; return; }
   d.snapshots.forEach(function(s){
-    var row = document.createElement('div'); row.className='pcard';
-    row.innerHTML = '<div><b>'+esc(s.name)+'</b><div style="font-size:11.5px;color:#8e92a4;">'+esc(s.time)+' • '+s.size_mb+' MB</div></div>';
-    var b = document.createElement('button'); b.className='red'; b.textContent='Restore Snapshot';
+    var row = document.createElement('div'); row.className='item-row';
+    row.innerHTML = '<div><b>'+esc(s.name)+'</b><div style="font-size:11.5px;color:var(--mut);">'+esc(s.time)+' • '+s.size_mb+' MB</div></div>';
+    var b = document.createElement('button'); b.className='btn b-red'; b.textContent='Restore Snapshot';
     b.onclick = function(){ restoreSnap(s.name); };
     row.appendChild(b); el.appendChild(row);
   });
@@ -316,7 +489,7 @@ async function loadSnaps(){
 
 async function restoreSnap(name){
   if (!confirm('Stop server, safety-backup current world, and restore ' + name + '?')) return;
-  setMsg('Restoring snapshot ' + name + '...', '#f2cc60');
+  setMsg('Restoring snapshot ' + name + '...', '#fbbf24');
   var r = await fetch(API + '/api/restore_snapshot?k=' + encodeURIComponent(K), {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:name})
   });
